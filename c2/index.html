@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saterra Energies — Powering progress. Building the future.</title>
+  <meta name="description" content="Engineering, procurement, logistics, storage and trading for energy, oil & gas and industrial projects across West Africa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/c2.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Cursor bubble (desktop, pointer: fine) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="#top" aria-label="Saterra Energies home">
+      <img src="../assets/images/saterra-logo-white.png" alt="Saterra Energies" width="148" height="42">
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#sectors">Sectors</a>
+      <a href="#hsse">HSSE</a>
+      <a href="#work">Media</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="#contact">Talk to us <span class="btn__arrow">→</span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="menu" id="menu" hidden>
+    <ol class="menu__links">
+      <li><a href="#about"><span>01</span>About</a></li>
+      <li><a href="#services"><span>02</span>Services</a></li>
+      <li><a href="#sectors"><span>03</span>Sectors</a></li>
+      <li><a href="#hsse"><span>04</span>HSSE</a></li>
+      <li><a href="#work"><span>05</span>Media</a></li>
+      <li><a href="#contact"><span>06</span>Contact</a></li>
+    </ol>
+    <p class="eyebrow">Sectors</p>
+    <div class="menu__sectors">
+      <a href="#sectors" data-sector-link="oil"><img src="../assets/images/area-oil-gas.jpg" alt=""><span>Oil &amp; Gas</span></a>
+      <a href="#sectors" data-sector-link="energy"><img src="../assets/images/area-energy.jpg" alt=""><span>Energy</span></a>
+      <a href="#sectors" data-sector-link="industrial"><img src="../assets/images/area-industrial.jpg" alt=""><span>Industrial</span></a>
+    </div>
+    <a class="btn btn--primary btn--block" href="#contact">Talk to us <span class="btn__arrow">→</span></a>
+  </div>
+
+  <main id="main">
+    <!-- ============ 01 HERO ============ -->
+    <section class="hero" id="top" data-hero>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <svg class="hero__streak" viewBox="0 0 1540 420" preserveAspectRatio="none" aria-hidden="true">
+        <path class="streak-glow" d="M 0 420 C 450 -40 1090 -40 1540 420"/>
+        <path class="streak-line" d="M 0 420 C 450 -40 1090 -40 1540 420"/>
+      </svg>
+
+      <div class="hero__collage" aria-hidden="true">
+        <div class="float f-far1" data-depth="0.15"><div class="float__in"><img src="../assets/images/area-energy.jpg" alt=""></div></div>
+        <div class="float f-far2" data-depth="0.15"><div class="float__in"><img src="../assets/images/team.jpg" alt=""></div></div>
+        <div class="float f-far3" data-depth="0.15"><div class="float__in"><img src="../assets/images/gallery-engineering.jpg" alt=""></div></div>
+        <div class="float f-far4" data-depth="0.15"><div class="float__in"><img src="../assets/images/hsse.jpg" alt=""></div></div>
+        <div class="float f-mid1" data-depth="0.35"><div class="float__in"><img src="../assets/images/gallery-logistics.jpg" alt=""></div></div>
+        <div class="float f-mid2" data-depth="0.35"><div class="float__in"><img src="../assets/images/gallery-project.jpg" alt=""></div></div>
+      </div>
+
+      <div class="hero__sectors">
+        <a class="float sector-card s-oil" data-depth="0.6" href="#sectors" data-sector-link="oil" data-cursor="Explore">
+          <div class="float__in"><img src="../assets/images/area-oil-gas.jpg" alt=""><span class="sector-card__no">01</span><span class="sector-card__name">Oil &amp; Gas</span></div>
+        </a>
+        <a class="float sector-card s-energy" data-depth="0.6" href="#sectors" data-sector-link="energy" data-cursor="Explore">
+          <div class="float__in"><img src="../assets/images/field-band.jpg" alt=""><span class="sector-card__no">02</span><span class="sector-card__name">Energy Infrastructure</span></div>
+        </a>
+        <a class="float sector-card s-ind" data-depth="0.6" href="#sectors" data-sector-link="industrial" data-cursor="Explore">
+          <div class="float__in"><img src="../assets/images/area-industrial.jpg" alt=""><span class="sector-card__no">03</span><span class="sector-card__name">Industrial Projects</span></div>
+        </a>
+      </div>
+
+      <div class="hero__content">
+        <h1 class="hero__title" data-split>Powering <em>progress.</em><br>Building the future.</h1>
+        <p class="hero__sub">Energy, oil &amp; gas and industrial support across West Africa.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work" data-magnetic>See our work <span class="btn__arrow">→</span></a>
+          <a class="btn btn--ghost" href="#contact" data-magnetic>Talk to us <span class="btn__arrow">→</span></a>
+        </div>
+      </div>
+
+      <a class="hero__cue" href="#work"><span>Scroll</span><i></i></a>
+    </section>
+
+    <!-- ============ 02 MARQUEE ============ -->
+    <section class="marquee" aria-label="Sectors and services">
+      <div class="band band--back"><div class="band__track" data-marquee="-1">
+        <span>Oil &amp; Gas ✦ Energy Infrastructure ✦ Industrial Projects ✦ Engineering ✦ Procurement ✦ Logistics ✦ Storage &amp; Trading ✦&nbsp;</span>
+        <span aria-hidden="true">Oil &amp; Gas ✦ Energy Infrastructure ✦ Industrial Projects ✦ Engineering ✦ Procurement ✦ Logistics ✦ Storage &amp; Trading ✦&nbsp;</span>
+      </div></div>
+      <div class="band band--front"><div class="band__track" data-marquee="1">
+        <span>Engineering ✦ Procurement ✦ Logistics ✦ Storage &amp; Trading ✦ Project Management ✦ Renewable Energy ✦&nbsp;</span>
+        <span aria-hidden="true">Engineering ✦ Procurement ✦ Logistics ✦ Storage &amp; Trading ✦ Project Management ✦ Renewable Energy ✦&nbsp;</span>
+      </div></div>
+    </section>
+
+    <!-- ============ 03 SATERRA IN ACTION ============ -->
+    <section class="section action" id="work">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <p class="label"><span>02</span><i></i>Saterra in Action</p>
+            <h2 class="h2" data-reveal>Proof, not <em>promises.</em></h2>
+          </div>
+          <div class="chips" role="group" aria-label="Filter projects by sector" data-filters>
+            <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="oil" aria-pressed="false">Oil &amp; Gas</button>
+            <button class="chip" type="button" data-filter="energy" aria-pressed="false">Energy Infra</button>
+            <button class="chip" type="button" data-filter="industrial" aria-pressed="false">Industrial</button>
+          </div>
+        </div>
+
+        <div class="bento" data-bento>
+          <a class="tile tile--big" href="#contact" data-sectors="oil" data-cursor="View">
+            <img src="../assets/images/gallery-storage.jpg" alt="Petroleum storage tanks at dusk" loading="lazy">
+            <span class="tag">Storage &amp; Trading</span>
+            <span class="tile__cap"><b>Tank farm operations</b><small>Lagos</small></span>
+          </a>
+          <div class="tile tile--stat" data-sectors="all">
+            <span class="stat-big">6</span>
+            <p>service lines,<br>one accountable team.</p>
+          </div>
+          <a class="tile" href="#contact" data-sectors="industrial" data-cursor="View">
+            <img src="../assets/images/gallery-project.jpg" alt="Welder fabricating equipment" loading="lazy">
+            <span class="tag">Engineering</span>
+          </a>
+          <a class="tile tile--wide" href="#contact" data-sectors="oil industrial" data-cursor="View">
+            <img src="../assets/images/gallery-logistics.jpg" alt="Heavy haulage trucks" loading="lazy">
+            <span class="tile__stat"><b>00+</b><small>projects delivered<br>across Nigeria</small></span>
+            <span class="tag tag--bottom">Logistics</span>
+          </a>
+          <a class="tile" href="#contact" data-sectors="energy" data-cursor="View">
+            <img src="../assets/images/area-energy.jpg" alt="Electricity transmission pylon" loading="lazy">
+            <span class="tag">Grid support</span>
+          </a>
+          <a class="tile" href="#contact" data-sectors="oil energy" data-cursor="View">
+            <img src="../assets/images/hsse.jpg" alt="Refinery towers" loading="lazy">
+            <span class="tag">Refinery support</span>
+          </a>
+          <a class="tile" href="#contact" data-sectors="industrial" data-cursor="View">
+            <img src="../assets/images/gallery-engineering.jpg" alt="Grader on a construction site" loading="lazy">
+            <span class="tag">Civil works</span>
+          </a>
+          <a class="tile" href="#contact" data-sectors="energy industrial" data-cursor="View">
+            <img src="../assets/images/team.jpg" alt="Crew working at a foundry" loading="lazy">
+            <span class="tag">Field crew</span>
+          </a>
+        </div>
+        <a class="link" href="#contact">See all projects <span>→</span></a>
+      </div>
+    </section>
+
+    <!-- ============ 04 SECTOR EXPLORER ============ -->
+    <section class="section sectors" id="sectors">
+      <div class="wrap sectors__grid">
+        <div class="sectors__list">
+          <p class="label"><span>03</span><i></i>Sectors</p>
+          <h2 class="h2" data-reveal>Where we <em>work.</em></h2>
+          <div class="accordion" data-accordion>
+            <!-- items injected from data in c2.js for consistency; static fallback below -->
+            <div class="acc is-open" data-key="oil">
+              <button class="acc__head" type="button" aria-expanded="true" aria-controls="acc-oil" id="acc-oil-btn"><span class="acc__no">01</span><span class="acc__name">Oil &amp; Gas</span><span class="acc__icon" aria-hidden="true"></span></button>
+              <div class="acc__body" id="acc-oil" role="region" aria-labelledby="acc-oil-btn">
+                <p>Technical, infrastructure and operational support across the oil and gas value chain.</p>
+                <ul class="chips chips--static"><li class="chip">Engineering</li><li class="chip">Procurement</li><li class="chip">Storage &amp; Trading</li></ul>
+                <a class="link" href="#services">Explore Oil &amp; Gas <span>→</span></a>
+              </div>
+            </div>
+            <div class="acc" data-key="energy">
+              <button class="acc__head" type="button" aria-expanded="false" aria-controls="acc-energy" id="acc-energy-btn"><span class="acc__no">02</span><span class="acc__name">Energy Infrastructure</span><span class="acc__icon" aria-hidden="true"></span></button>
+              <div class="acc__body" id="acc-energy" role="region" aria-labelledby="acc-energy-btn">
+                <p>Support for the facilities that keep energy supply reliable.</p>
+                <ul class="chips chips--static"><li class="chip">Engineering</li><li class="chip">Project Management</li><li class="chip">Renewable Energy</li></ul>
+                <a class="link" href="#services">Explore Energy Infrastructure <span>→</span></a>
+              </div>
+            </div>
+            <div class="acc" data-key="industrial">
+              <button class="acc__head" type="button" aria-expanded="false" aria-controls="acc-ind" id="acc-ind-btn"><span class="acc__no">03</span><span class="acc__name">Industrial Projects</span><span class="acc__icon" aria-hidden="true"></span></button>
+              <div class="acc__body" id="acc-ind" role="region" aria-labelledby="acc-ind-btn">
+                <p>Engineering, procurement and project support for industrial facilities.</p>
+                <ul class="chips chips--static"><li class="chip">Engineering</li><li class="chip">Procurement</li><li class="chip">Logistics</li></ul>
+                <a class="link" href="#services">Explore Industrial Projects <span>→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sectors__visual" data-sector-visual>
+          <img class="sv-img is-active" src="../assets/images/area-oil-gas.jpg" alt="Oil pumpjack" data-key="oil">
+          <img class="sv-img" src="../assets/images/area-energy.jpg" alt="Transmission pylon" data-key="energy">
+          <img class="sv-img" src="../assets/images/area-industrial.jpg" alt="Tower crane on an industrial site" data-key="industrial">
+          <div class="hotspots" data-hotspots></div>
+          <span class="sv-count" data-sector-count>01 / 03</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 SERVICES ============ -->
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <p class="label"><span>04</span><i></i>What we do</p>
+            <h2 class="h2" data-reveal>Under one <em>roof.</em></h2>
+          </div>
+          <div class="arrows">
+            <button class="arrow" type="button" data-car-prev aria-label="Previous services">←</button>
+            <button class="arrow arrow--on" type="button" data-car-next aria-label="Next services">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel" data-carousel data-cursor="Drag" tabindex="0" aria-label="Services, scroll sideways">
+        <article class="svc"><img class="svc__photo" src="../assets/images/gallery-engineering.jpg" alt="" loading="lazy">
+          <div class="svc__icon"><svg viewBox="0 0 48 48"><path d="M14 34 L30 18 M26 14 a8 8 0 1 0 8 8 l-4 -4 z"/></svg></div>
+          <span class="svc__no">01</span><h3>Engineering</h3><p>Design, build and maintain critical infrastructure.</p><a class="svc__more" href="#contact">Learn more →</a></article>
+        <article class="svc"><img class="svc__photo" src="../assets/images/area-industrial.jpg" alt="" loading="lazy">
+          <div class="svc__icon"><svg viewBox="0 0 48 48"><path d="M10 18 L24 11 L38 18 L38 32 L24 39 L10 32 Z M10 18 L24 25 L38 18 M24 25 L24 39"/></svg></div>
+          <span class="svc__no">02</span><h3>Procurement</h3><p>Equipment sourced and delivered to spec.</p><a class="svc__more" href="#contact">Learn more →</a></article>
+        <article class="svc"><img class="svc__photo" src="../assets/images/gallery-logistics.jpg" alt="" loading="lazy">
+          <div class="svc__icon"><svg viewBox="0 0 48 48"><path d="M6 30 L6 16 L28 16 L28 30 M28 21 L36 21 L42 27 L42 30 L6 30"/><circle cx="14" cy="33" r="3.5"/><circle cx="35" cy="33" r="3.5"/></svg></div>
+          <span class="svc__no">03</span><h3>Logistics</h3><p>Sea, air, barge and road, coordinated.</p><a class="svc__more" href="#contact">Learn more →</a></article>
+        <article class="svc"><img class="svc__photo" src="../assets/images/gallery-storage.jpg" alt="" loading="lazy">
+          <div class="svc__icon"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="13" ry="5"/><path d="M11 13 L11 35 A13 5 0 0 0 37 35 L37 13"/><path d="M11 24 A13 5 0 0 0 37 24"/></svg></div>
+          <span class="svc__no">04</span><h3>Storage &amp; Trading</h3><p>Petroleum storage and refined-product trading.</p><a class="svc__more" href="#contact">Learn more →</a></article>
+        <article class="svc"><img class="svc__photo" src="../assets/images/gallery-project.jpg" alt="" loading="lazy">
+          <div class="svc__icon"><svg viewBox="0 0 48 48"><path d="M8 12 L30 12 M14 22 L40 22 M8 32 L26 32"/><circle cx="8" cy="12" r="2"/></svg></div>
+          <span class="svc__no">05</span><h3>Project Management</h3><p>Scope, cost and schedule under control.</p><a class="svc__more" href="#contact">Learn more →</a></article>
+        <article class="svc"><img class="svc__photo" src="../assets/images/team.jpg" alt="" loading="lazy">
+          <div class="svc__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 6 L24 10 M24 38 L24 42 M6 24 L10 24 M38 24 L42 24 M11 11 L14 14 M34 34 L37 37 M37 11 L34 14 M14 34 L11 37"/></svg></div>
+          <span class="svc__no">06</span><h3>Renewable Energy</h3><p>Solar, hybrid and battery systems, plus advisory.</p><a class="svc__more" href="#contact">Learn more →</a></article>
+      </div>
+      <div class="wrap">
+        <div class="progress"><i data-car-progress></i><span data-car-count>01 / 06</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 06 NUMBERS ============ -->
+    <section class="numbers" id="about" aria-label="Saterra in numbers">
+      <div class="wrap numbers__grid">
+        <div class="num"><b data-count="6">6</b><span>Service lines</span></div>
+        <div class="num"><b data-count="2">2</b><span>Offices: Lagos &amp; Abuja</span></div>
+        <div class="num"><b>00+</b><span>Projects delivered</span></div>
+        <div class="num"><b>00</b><span>Years of experience</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 07 HSSE ============ -->
+    <section class="section hsse" id="hsse">
+      <img class="hsse__bg" src="../assets/images/hsse.jpg" alt="" aria-hidden="true" data-parallax>
+      <div class="wrap">
+        <p class="label"><span>05</span><i></i>HSSE</p>
+        <h2 class="h2 hsse__line" data-lit>Everyone goes home <em>safe,</em> on every job, every day.</h2>
+        <div class="flips">
+          <button class="flip" type="button" aria-pressed="false"><span class="flip__in"><span class="flip__front"><small>01</small><b>Health</b></span><span class="flip__back"><small>Health</small><b>Fit, well and supported people.</b></span></span></button>
+          <button class="flip" type="button" aria-pressed="false"><span class="flip__in"><span class="flip__front"><small>02</small><b>Safety</b></span><span class="flip__back"><small>Safety</small><b>Zero harm is the standard.</b></span></span></button>
+          <button class="flip" type="button" aria-pressed="false"><span class="flip__in"><span class="flip__front"><small>03</small><b>Security</b></span><span class="flip__back"><small>Security</small><b>People, assets and sites protected.</b></span></span></button>
+          <button class="flip" type="button" aria-pressed="false"><span class="flip__in"><span class="flip__front"><small>04</small><b>Environment</b></span><span class="flip__back"><small>Environment</small><b>Lower impact on every job.</b></span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 ENQUIRY CTA ============ -->
+    <section class="cta" id="contact">
+      <div class="wrap">
+        <form class="enquiry" data-enquiry novalidate>
+          <div class="enquiry__glow" aria-hidden="true"></div>
+          <h2 class="enquiry__title">Have a project in <em>mind?</em></h2>
+          <div class="enquiry__form">
+            <fieldset>
+              <legend class="eyebrow">I need help with</legend>
+              <div class="chips chips--wrap">
+                <button class="chip" type="button" aria-pressed="false">Engineering</button>
+                <button class="chip" type="button" aria-pressed="false">Procurement</button>
+                <button class="chip" type="button" aria-pressed="false">Logistics</button>
+                <button class="chip" type="button" aria-pressed="false">Storage &amp; Trading</button>
+                <button class="chip" type="button" aria-pressed="false">Project Management</button>
+                <button class="chip" type="button" aria-pressed="false">Renewable Energy</button>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="sr-only" for="email">Work email</label>
+              <input id="email" name="email" type="email" placeholder="Your work email" autocomplete="email" required>
+              <button class="btn btn--primary" type="submit" data-magnetic>Start a conversation <span class="btn__arrow">→</span></button>
+            </div>
+            <p class="enquiry__note" data-enquiry-note aria-live="polite">We reply within one working day.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div><p class="eyebrow eyebrow--or">Lagos</p><p>18a Cooper Road, Ikoyi</p></div>
+      <div><p class="eyebrow eyebrow--or">Abuja</p><p>72 Mississippi Street, Maitama</p></div>
+      <div><p class="eyebrow eyebrow--or">Say hello</p><p><a href="mailto:info@saterraenergies.com">info@saterraenergies.com</a><br><a href="tel:+2348097778000">+234 809 7778 000</a></p></div>
+      <div class="footer__legal"><a href="#">Privacy</a> · <a href="#hsse">HSSE Policy</a> · <a href="#">Terms</a></div>
+      <div class="footer__designs" data-design-links></div>
+    </div>
+    <p class="footer__mark" aria-hidden="true">saterra</p>
+    <p class="wrap footer__copy">© 2026 Saterra Energies</p>
+  </footer>
+
+  <!-- Mobile sticky CTA -->
+  <div class="sticky-cta" data-sticky-cta>
+    <span>Have a project?</span>
+    <a class="btn btn--primary btn--sm" href="#contact">Talk to us <span class="btn__arrow">→</span></a>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+  <script src="js/c2.js"></script>
+  <script src="/design-switcher.js" defer data-bottom-mobile="96"></script>
+</body>
+</html>

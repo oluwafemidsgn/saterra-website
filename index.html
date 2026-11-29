@@ -78,36 +78,71 @@
       </nav>
 
       <div class="hero__content container">
-        <p class="hero__eyebrow">Engineering <span>·</span> Procurement <span>·</span> Storage <span>·</span> Energy</p>
         <h1 class="hero__title">Powering Progress.<br />Building the Future.</h1>
-        <p class="hero__sub">Dependable engineering, procurement, storage and industrial solutions across the energy sector — from Lagos to West Africa and beyond.</p>
+        <p class="hero__sub">Engineering, procurement, logistics and storage for energy projects across West Africa.</p>
         <div class="hero__ctas">
-          <a href="#services" class="btn btn--primary">Explore Our Services</a>
-          <a href="#areas" class="btn btn--primary">See Where We Work</a>
+          <a href="#areas" class="btn btn--primary">See Saterra in Action</a>
           <a href="#contact" class="btn btn--ghost">Contact Saterra</a>
         </div>
       </div>
 
-      <div class="strip">
-        <ul class="container strip__inner">
-          <li><span>01</span>Oil &amp; Gas Supply Chain</li>
-          <li><span>02</span>Procurement</li>
-          <li><span>03</span>Engineering</li>
-          <li><span>04</span>Logistics &amp; Storage</li>
-          <li><span>05</span>Project Management</li>
-          <li><span>06</span>Renewable Advisory</li>
+      <!-- Client feedback: the three sectors sit at the top (they replace the services strip,
+           which repeated the What We Do section) -->
+      <nav class="sectors" aria-label="Sectors we serve">
+        <ul class="container sectors__inner">
+          <li><a href="#area-oil-gas"><span>01</span>Oil &amp; Gas<svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li><a href="#area-energy"><span>02</span>Energy Infrastructure<svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
+          <li><a href="#area-industrial"><span>03</span>Industrial Projects<svg class="ic"><use href="#i-arrow-up-right"/></svg></a></li>
         </ul>
-      </div>
+      </nav>
     </div>
   </header>
 
   <main>
+    <!-- ============ SATERRA IN ACTION (moved directly under the hero) ============ -->
+    <section class="areas" id="areas">
+      <div class="container">
+        <header class="areas__head reveal">
+          <div>
+            <p class="eyebrow">Areas We Serve</p>
+            <h2 class="areas__title">Saterra in Action</h2>
+          </div>
+          <p class="areas__sub">The industries that keep things moving, and the work we do in them.</p>
+        </header>
+        <div class="areas__cards">
+          <article class="area reveal" id="area-oil-gas">
+            <div class="area__img" style="background-image:url(assets/images/area-oil-gas.jpg)"></div>
+            <div class="area__body">
+              <h3>Oil &amp; Gas</h3>
+              <p>Technical, infrastructure and operational support across the oil and gas value chain.</p>
+              <a href="#services" class="btn btn--primary btn--sm">Learn More <svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </article>
+          <article class="area reveal" id="area-energy">
+            <div class="area__img" style="background-image:url(assets/images/area-energy.jpg)"></div>
+            <div class="area__body">
+              <h3>Energy Infrastructure</h3>
+              <p>Support for the facilities that keep energy supply reliable.</p>
+              <a href="#services" class="btn btn--primary btn--sm">Learn More <svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </article>
+          <article class="area reveal" id="area-industrial">
+            <div class="area__img" style="background-image:url(assets/images/area-industrial.jpg)"></div>
+            <div class="area__body">
+              <h3>Industrial Projects</h3>
+              <p>Engineering, procurement and project support for industrial facilities.</p>
+              <a href="#services" class="btn btn--primary btn--sm">Learn More <svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ STATEMENT + CEO ============ -->
     <section class="statement" id="about">
       <div class="container">
         <div class="statement__text reveal">
-          <p class="statement__lead">Saterra Energies delivers tailored solutions that keep the energy, oil and gas and wider industrial sectors moving.</p>
-          <p class="statement__body">Our capabilities span engineering, procurement, logistics, project management, technical consultancy and petroleum storage and trading — built on a clear ambition to become the preferred market leader in West Africa and beyond.</p>
+          <p class="statement__lead">Engineering, procurement, logistics, project management and petroleum storage and trading, all under one roof.</p>
         </div>
 
         <article class="ceo reveal">
@@ -122,13 +157,9 @@
               </div>
             </div>
             <div class="ceo__body">
-              <p>At Saterra Energies, we are driven by a passion for excellence and a commitment to delivering solutions that support industries and communities. Our approach is built around understanding the unique requirements of every client.</p>
-              <p>Safety, integrity and collaboration are at the heart of how we work — whether we are supporting logistics, developing infrastructure, providing technical expertise or delivering energy-related services.</p>
-              <a href="#" class="btn btn--dark">Read the Full Message</a>
+              <p>Safety, integrity and collaboration are at the heart of how we work, on every project and for every client.</p>
+              <a href="#" class="btn btn--primary">Read the Full Message</a>
             </div>
-          </div>
-          <div class="ceo__foot">
-            <a href="#" class="link-arrow">Discover Saterra <svg class="ic"><use href="#i-arrow-right"/></svg></a>
           </div>
         </article>
       </div>
@@ -155,16 +186,16 @@
       <div class="container wwd__inner">
         <div class="wwd__image reveal" role="img" aria-label="Refinery at night under a starry sky"></div>
         <div class="wwd__content reveal">
-          <p class="eyebrow eyebrow--navy">What We Do</p>
-          <h2 class="h-section h-section--rust">Capabilities that move projects forward.</h2>
-          <p class="wwd__body">Integrated services across engineering, procurement, logistics, project management, technical consultancy and petroleum storage — structured to give clients practical support at every stage of their operations.</p>
+          <p class="eyebrow">What We Do</p>
+          <h2 class="h-section">Capabilities that move projects forward.</h2>
+          <p class="wwd__body">Six services, one accountable team, from planning to delivery.</p>
           <ul class="wwd__links">
-            <li><a href="#">Supply Chain Support <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="#">Logistics &amp; Storage <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a href="#">Engineering <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
             <li><a href="#">Procurement <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a href="#">Logistics <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a href="#">Storage &amp; Trading <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
             <li><a href="#">Project Management <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="#">Engineering &amp; Consultancy <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="#">Renewable Energy <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a href="#">Renewable Energy &amp; Advisory <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
           </ul>
         </div>
       </div>
@@ -218,45 +249,6 @@
       </div>
     </section>
 
-    <!-- ============ AREAS WE SERVE ============ -->
-    <section class="areas" id="areas">
-      <div class="container">
-        <header class="areas__head reveal">
-          <div>
-            <p class="eyebrow">Areas We Serve</p>
-            <h2 class="areas__title">Saterra In Action</h2>
-          </div>
-          <p class="areas__sub">Supporting the industries that keep things moving — energy, oil and gas and industrial environments where dependable infrastructure and technical support are essential.</p>
-        </header>
-        <div class="areas__cards">
-          <article class="area reveal">
-            <div class="area__img" style="background-image:url(assets/images/area-oil-gas.jpg)"></div>
-            <div class="area__body">
-              <h3>Oil &amp; Gas</h3>
-              <p>Supporting activities across the oil and gas value chain with practical technical, infrastructure and operational services.</p>
-              <a href="#" class="btn btn--primary btn--sm">Learn More <svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
-            </div>
-          </article>
-          <article class="area reveal">
-            <div class="area__img" style="background-image:url(assets/images/area-energy.jpg)"></div>
-            <div class="area__body">
-              <h3>Energy Infrastructure</h3>
-              <p>Supporting infrastructure and facilities that contribute to reliable energy operations and supply.</p>
-              <a href="#" class="btn btn--primary btn--sm">Learn More <svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
-            </div>
-          </article>
-          <article class="area reveal">
-            <div class="area__img" style="background-image:url(assets/images/area-industrial.jpg)"></div>
-            <div class="area__body">
-              <h3>Industrial Projects</h3>
-              <p>Engineering, procurement and project support for industrial facilities and operations.</p>
-              <a href="#" class="btn btn--primary btn--sm">Learn More <svg class="ic"><use href="#i-arrow-up-right"/></svg></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ HSSE ============ -->
     <section class="hsse" id="hsse">
       <div class="hsse__overlay">
@@ -264,7 +256,7 @@
           <div class="hsse__copy reveal">
             <p class="eyebrow">Health, Safety, Security &amp; Environment</p>
             <h2 class="hsse__title">Responsible operations built around HSSE</h2>
-            <p class="hsse__body">HSSE is integral to how we plan, execute and support our work — considered across the full project lifecycle, from initial planning and engineering through procurement, logistics, construction and operations.</p>
+            <p class="hsse__body">Built into every stage of our work, from planning to operations. We protect people, safeguard assets and respect the environment.</p>
             <a href="#" class="btn btn--primary">Our HSSE Commitment</a>
           </div>
           <div class="hsse__pillars">
@@ -281,10 +273,9 @@
     <section class="gallery" id="gallery">
       <div class="container">
         <header class="gallery__head reveal">
-          <p class="eyebrow eyebrow--navy">Our Gallery</p>
-          <h2 class="h-section h-section--rust">Projects in Action</h2>
-          <p class="gallery__body">A look at Saterra Energies in the field — from engineering and logistics to project execution and energy infrastructure.</p>
-          <a href="#" class="btn btn--dark">View Full Gallery</a>
+          <p class="eyebrow">Our Gallery</p>
+          <h2 class="h-section">On site with Saterra</h2>
+          <a href="#" class="btn btn--primary">View Full Gallery</a>
         </header>
         <div class="bento">
           <figure class="bento__item bento__big reveal" style="background-image:url(assets/images/gallery-engineering.jpg)"><figcaption>Engineering</figcaption></figure>
@@ -325,10 +316,10 @@
           <div>
             <h4>Our Services</h4>
             <ul>
-              <li><a href="#services">Supply Chain Support</a></li>
-              <li><a href="#services">Procurement</a></li>
               <li><a href="#services">Engineering</a></li>
+              <li><a href="#services">Procurement</a></li>
               <li><a href="#services">Logistics</a></li>
+              <li><a href="#services">Storage &amp; Trading</a></li>
               <li><a href="#services">Project Management</a></li>
               <li><a href="#services">Renewable Energy &amp; Advisory</a></li>
             </ul>
@@ -346,6 +337,7 @@
       </div>
       <div class="footer__bottom">
         <p>© 2026 Saterra Energies Limited. All rights reserved.</p>
+        <p data-design-links></p>
         <ul>
           <li><a href="#">Privacy Policy</a></li>
           <li><a href="#hsse">HSSE Policy</a></li>
@@ -356,5 +348,6 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="/design-switcher.js" defer></script>
 </body>
 </html>
