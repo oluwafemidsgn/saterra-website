@@ -240,17 +240,117 @@
   // Hero intro: words rise, streak draws, cards settle
   const title = $('[data-split]');
   const words = splitWords(title, true).map(w => w.firstChild);
-  const streak = $$('.hero__streak path');
+  const streakSvg = $('.hero__streak');
+  const streak = $$('.streak-line, .streak-glow', streakSvg);
+  const comet = $('.streak-comet', streakSvg);
+  const arcPaths = $$('path', streakSvg);
   // non-scaling-stroke means dashes are in screen px, so scale the length to the rendered width
-  const streakScale = streak.length ? streak[0].ownerSVGElement.getBoundingClientRect().width / 1540 : 1;
-  streak.forEach(p => { const L = Math.ceil(p.getTotalLength() * Math.max(1, streakScale)) + 40; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
-  const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  const screenLen = p => Math.ceil(p.getTotalLength() * Math.max(1, streakSvg.getBoundingClientRect().width / 1540));
+  streak.forEach(p => { const L = screenLen(p) + 40; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+
+  const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => startComet() });
   intro
     .from(words, { yPercent: 110, duration: 1.1, stagger: .06 })
     .from('.hero__sub, .hero__actions', { y: 24, opacity: 0, duration: .9, stagger: .1 }, '-=.7')
-    .to(streak, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', onComplete: () => streak.forEach(p => { p.style.strokeDasharray = 'none'; }) }, '-=1')
+    .to(streak, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', onComplete: () => streak.forEach(p => { p.style.strokeDasharray = 'none'; }) }, '-=1')
     .from('.hero__collage .float', { opacity: 0, scale: .9, duration: 1.2, stagger: { each: .08, from: 'random' } }, '-=1.6')
     .from('.sector-card', { y: 48, opacity: 0, duration: 1, stagger: .1, clearProps: 'transform,opacity' }, '-=1.4');
+  // Failsafe: if the browser throttles animation frames (background tab, low-power mode),
+  // never leave the hero half-drawn — jump the intro to its finished state.
+  setTimeout(() => { if (intro.progress() < 1) intro.progress(1); }, 3200);
+
+  /* ---------- Hero: cursor spotlight + living arc ----------
+     The arc's control points lean toward the pointer and lift when it is near;
+     with no pointer (touch, idle) it drifts on its own so the hero never feels static. */
+  const arc = { x: 0, lift: 0 };          // current
+  const arcTo = { x: 0, lift: 0 };        // target
+  const spot = { x: 50, y: 45 }, spotTo = { x: 50, y: 45 };
+  let lastMove = -1e4;
+  const drawArc = () => {
+    const c1x = 420 + arc.x * .55, c2x = 1120 + arc.x * .55, y = 10 - arc.lift;
+    const d = `M 0 200 C ${c1x.toFixed(1)} ${y.toFixed(1)} ${c2x.toFixed(1)} ${y.toFixed(1)} 1540 200`;
+    arcPaths.forEach(p => p.setAttribute('d', d));
+  };
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    spotTo.x = px * 100; spotTo.y = py * 100;
+    arcTo.x = (px - .5) * 1540 * .5;
+    const band = streakSvg.getBoundingClientRect();
+    const near = 1 - Math.min(1, Math.abs(e.clientY - band.top) / 260);
+    arcTo.lift = near * 46;
+    lastMove = performance.now();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { lastMove = -1e4; });
+  gsap.ticker.add(time => {
+    if (window.scrollY > hero.offsetHeight) return;      // off-screen: do nothing
+    if (performance.now() - lastMove > 2500) {           // idle drift
+      spotTo.x = 50 + Math.sin(time * .35) * 22; spotTo.y = 42 + Math.cos(time * .27) * 14;
+      arcTo.x = Math.sin(time * .3) * 160; arcTo.lift = 10 + Math.sin(time * .5) * 10;
+    }
+    const k = .07;
+    spot.x += (spotTo.x - spot.x) * k; spot.y += (spotTo.y - spot.y) * k;
+    arc.x += (arcTo.x - arc.x) * k; arc.lift += (arcTo.lift - arc.lift) * k;
+    hero.style.setProperty('--mx', spot.x.toFixed(2) + '%');
+    hero.style.setProperty('--my', spot.y.toFixed(2) + '%');
+    drawArc();
+  });
+  // A bright spark that travels along the arc every few seconds
+  let cometTween;
+  function startComet() {
+    if (cometTween || !comet) return;
+    const L = screenLen(comet);
+    comet.style.strokeDasharray = `120 ${L + 200}`;
+    gsap.set(comet, { opacity: 1 });
+    cometTween = gsap.fromTo(comet, { strokeDashoffset: 120 }, { strokeDashoffset: -L, duration: 2.6, ease: 'power1.inOut', repeat: -1, repeatDelay: 1.6 });
+  }
+
+  /* ---------- Hero: rotating headline word ---------- */
+  const rot = $('[data-rotate]');
+  if (rot) {
+    const list = rot.dataset.rotate.split('|');
+    const box = $('.w', rot), inner = box && box.firstChild;
+    let i = 0;
+    if (inner) setInterval(() => {
+      if (document.hidden || window.scrollY > innerHeight) return;
+      i = (i + 1) % list.length;
+      const from = box.getBoundingClientRect().width;
+      gsap.timeline()
+        .to(inner, { yPercent: -110, duration: .45, ease: 'power3.in' })
+        .add(() => {
+          inner.textContent = list[i];
+          box.style.width = 'auto';
+          const to = box.getBoundingClientRect().width;
+          gsap.fromTo(box, { width: from }, { width: to, duration: .55, ease: 'power3.inOut', clearProps: 'width' });
+        })
+        .fromTo(inner, { yPercent: 110 }, { yPercent: 0, duration: .6, ease: 'expo.out' });
+    }, 3000);
+  }
+
+  /* ---------- Hero: sector cards expand, tilt and catch the light ---------- */
+  const cardRow = $('.hero__sectors');
+  const heroCards = $$('.sector-card', cardRow);
+  const setActive = card => {
+    heroCards.forEach(c => c.classList.toggle('is-active', c === card));
+    cardRow.classList.toggle('has-active', !!card);
+  };
+  heroCards.forEach(card => {
+    const face = $('.float__in', card);
+    card.addEventListener('pointerenter', () => setActive(card));
+    card.addEventListener('focus', () => setActive(card));
+    card.addEventListener('pointermove', e => {
+      if (!fine) return;
+      const r = face.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      face.style.setProperty('--cx', (x * 100).toFixed(1) + '%');
+      face.style.setProperty('--cy', (y * 100).toFixed(1) + '%');
+      face.style.setProperty('--ry', ((x - .5) * 10).toFixed(2) + 'deg');
+      face.style.setProperty('--rx', ((.5 - y) * 8).toFixed(2) + 'deg');
+    });
+    card.addEventListener('pointerleave', () => { face.style.setProperty('--rx', '0deg'); face.style.setProperty('--ry', '0deg'); });
+  });
+  cardRow.addEventListener('pointerleave', () => setActive(null));
+  cardRow.addEventListener('focusout', e => { if (!cardRow.contains(e.relatedTarget)) setActive(null); });
 
   // Hero parallax on scroll (desktop) + mouse drift
   const mm = gsap.matchMedia();
