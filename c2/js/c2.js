@@ -400,7 +400,8 @@
   counters.forEach(el => {
     const end = Number(el.dataset.count);
     const o = { v: 0 };
-    gsap.to(o, { v: end, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true }, onUpdate: () => (el.textContent = Math.round(o.v)) });
+    // failsafe: if animation frames are throttled, still land on the real number
+    gsap.to(o, { v: end, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true, onEnter: () => setTimeout(() => { el.textContent = end; }, 2200) }, onUpdate: () => (el.textContent = Math.round(o.v)) });
   });
 
   // HSSE line lights up word by word
