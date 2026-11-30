@@ -183,22 +183,79 @@
 
     <!-- ============ WHAT WE DO ============ -->
     <section class="wwd" id="services">
-      <div class="container wwd__inner">
-        <div class="wwd__image reveal" role="img" aria-label="Refinery at night under a starry sky"></div>
-        <div class="wwd__content reveal">
+      <div class="container wwd__head reveal">
+        <div>
           <p class="eyebrow">What We Do</p>
           <h2 class="h-section">Capabilities that move projects forward.</h2>
+        </div>
+        <div class="wwd__aside">
           <p class="wwd__body">Six services, one accountable team, from planning to delivery.</p>
-          <ul class="wwd__links">
-            <li><a href="#">Engineering <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="#">Procurement <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="#">Logistics <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="#">Storage &amp; Trading <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="#">Project Management <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
-            <li><a href="#">Renewable Energy &amp; Advisory <svg class="ic"><use href="#i-chevron-right"/></svg></a></li>
-          </ul>
+          <div class="wwd__controls">
+            <button class="wwd__ctrl" type="button" data-loop-prev aria-label="Previous service"><svg class="ic"><use href="#i-arrow-left"/></svg></button>
+            <button class="wwd__ctrl wwd__ctrl--on" type="button" data-loop-next aria-label="Next service"><svg class="ic"><use href="#i-arrow-right"/></svg></button>
+            <button class="wwd__ctrl" type="button" data-loop-pause aria-pressed="false" aria-label="Pause services"><span class="i-pause" aria-hidden="true"></span></button>
+          </div>
         </div>
       </div>
+      <div class="wwd__loop" data-loop tabindex="0" aria-label="Services, scrolling continuously. Hover, focus or use the pause button to stop.">
+        <div class="wwd__track">
+          <article class="wwd-card">
+            <img class="wwd-card__img" src="assets/images/gallery-engineering.jpg" alt="" loading="lazy">
+            <span class="wwd-card__no">01</span>
+            <div class="wwd-card__body">
+              <h3 class="wwd-card__title">Engineering</h3>
+              <p class="wwd-card__text">Design, build and maintain critical infrastructure.</p>
+              <a class="wwd-card__link" href="#contact">Learn more <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+          <article class="wwd-card">
+            <img class="wwd-card__img" src="assets/images/area-industrial.jpg" alt="" loading="lazy">
+            <span class="wwd-card__no">02</span>
+            <div class="wwd-card__body">
+              <h3 class="wwd-card__title">Procurement</h3>
+              <p class="wwd-card__text">Equipment sourced, inspected and delivered to spec.</p>
+              <a class="wwd-card__link" href="#contact">Learn more <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+          <article class="wwd-card">
+            <img class="wwd-card__img" src="assets/images/gallery-logistics.jpg" alt="" loading="lazy">
+            <span class="wwd-card__no">03</span>
+            <div class="wwd-card__body">
+              <h3 class="wwd-card__title">Logistics</h3>
+              <p class="wwd-card__text">Sea, air, barge and road, coordinated end to end.</p>
+              <a class="wwd-card__link" href="#contact">Learn more <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+          <article class="wwd-card">
+            <img class="wwd-card__img" src="assets/images/gallery-storage.jpg" alt="" loading="lazy">
+            <span class="wwd-card__no">04</span>
+            <div class="wwd-card__body">
+              <h3 class="wwd-card__title">Storage &amp; Trading</h3>
+              <p class="wwd-card__text">Petroleum storage and refined-product trading.</p>
+              <a class="wwd-card__link" href="#contact">Learn more <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+          <article class="wwd-card">
+            <img class="wwd-card__img" src="assets/images/gallery-project.jpg" alt="" loading="lazy">
+            <span class="wwd-card__no">05</span>
+            <div class="wwd-card__body">
+              <h3 class="wwd-card__title">Project Management</h3>
+              <p class="wwd-card__text">Scope, cost and schedule kept under control.</p>
+              <a class="wwd-card__link" href="#contact">Learn more <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+          <article class="wwd-card">
+            <img class="wwd-card__img" src="assets/images/field-band.jpg" alt="" loading="lazy">
+            <span class="wwd-card__no">06</span>
+            <div class="wwd-card__body">
+              <h3 class="wwd-card__title">Renewable Energy &amp; Advisory</h3>
+              <p class="wwd-card__text">Solar, hybrid and battery systems, plus advisory.</p>
+              <a class="wwd-card__link" href="#contact">Learn more <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="container wwd__progress"><i data-loop-bar></i><span data-loop-count>01 / 06</span></div>
     </section>
 
     <!-- ============ WHY SATERRA ============ -->
@@ -348,6 +405,7 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/wwd-loop.js" defer></script>
   <script src="/design-switcher.js" defer></script>
 </body>
 </html>
