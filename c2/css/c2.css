@@ -358,6 +358,16 @@ a.tile:hover img { transform: scale(1.06); }
 .carousel::-webkit-scrollbar { display: none; }
 .carousel.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .carousel.is-dragging .svc { pointer-events: none; }
+/* infinite loop mode (JS adds .is-loop and wraps the cards in a moving track) */
+.carousel.is-loop { overflow: hidden; scroll-snap-type: none; padding-inline: 0; touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.carousel__track { display: flex; gap: 24px; width: max-content; will-change: transform; }
+.carousel.is-loop .svc { scroll-snap-align: none; }
+.carousel.is-loop:focus-visible { outline: 2px solid var(--or); outline-offset: 4px; }
+.arrow--pause { display: grid; place-items: center; }
+.i-pause { width: 12px; height: 14px; border-inline: 4px solid currentColor; }
+.arrow--pause.is-paused .i-pause { width: 0; height: 0; border: 0; border-left: 12px solid currentColor; border-block: 7px solid transparent; margin-left: 3px; }
 .svc {
   position: relative; flex: 0 0 360px; height: 460px; scroll-snap-align: start;
   padding: 28px; border-radius: 24px; background: var(--n800); overflow: hidden;
@@ -379,7 +389,8 @@ a.tile:hover img { transform: scale(1.06); }
   .svc:hover .svc__more { color: var(--or); opacity: 1; }
 }
 .progress { position: relative; margin-top: 24px; height: 2px; background: var(--n700); }
-.progress i { position: absolute; left: 0; top: 0; height: 100%; width: 16%; background: var(--or); transition: width 200ms linear; }
+.progress { clip-path: inset(0 0 -40px 0); }
+.progress i { position: absolute; left: 0; top: 0; height: 100%; width: calc(100% / 6); background: var(--or); }
 .progress span { position: absolute; right: 0; top: 14px; font-size: 13px; font-weight: 500; color: var(--mist); }
 
 /* ---------- NUMBERS ---------- */
@@ -514,7 +525,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .svc { flex-basis: 290px; height: 400px; padding: 22px; }
   .svc__icon { width: 60px; height: 60px; }
   .svc h3 { font-size: 30px; }
-  .arrows { display: none; }
+  .arrows .arrow:not(.arrow--pause) { display: none; }
+  .arrow--pause { width: 44px; height: 44px; }
 
   .numbers__grid { grid-template-columns: 1fr 1fr; row-gap: 40px; }
   .num { border-left: 0; padding: 0; }

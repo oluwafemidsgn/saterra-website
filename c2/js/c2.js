@@ -164,40 +164,125 @@
   const car = $('[data-carousel]');
   const bar = $('[data-car-progress]');
   const counter = $('[data-car-count]');
+  /* Infinite loop: the six cards are cloned so the row never ends. It drifts on its own,
+     pauses on hover / focus / the pause button, can be dragged (mouse or touch) with momentum,
+     and the arrows step one card. Without JS it stays a normal sideways-scrolling row. */
   const cards = $$('.svc', car);
-  const updateCar = () => {
-    const max = car.scrollWidth - car.clientWidth;
-    const p = max > 0 ? car.scrollLeft / max : 0;
-    bar.style.width = `${Math.max(16, p * 100)}%`;
-    const step = cards[0].offsetWidth + 24;
-    const i = Math.min(cards.length, Math.round(car.scrollLeft / step) + 1);
-    counter.textContent = `${String(i).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+  const N = cards.length;
+  const track = document.createElement('div');
+  track.className = 'carousel__track';
+  cards.forEach(c => track.appendChild(c));
+  car.appendChild(track);
+  car.classList.add('is-loop');
+  const pauseBtn = $('[data-car-pause]');
+  const wrapEl = $('#services .wrap');
+
+  let step = 0, setW = 0, pad = 0;
+  const build = () => {
+    $$('.is-clone', track).forEach(c => c.remove());
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 24;
+    step = cards[0].offsetWidth + gap;
+    setW = step * N;
+    pad = wrapEl.getBoundingClientRect().left + parseFloat(getComputedStyle(wrapEl).paddingLeft);
+    // one set before the visible area + enough to fill the screen + one spare
+    const copies = Math.ceil((car.clientWidth + setW * 2) / setW) + 1;
+    for (let k = 1; k < copies; k++) cards.forEach(c => {
+      const cl = c.cloneNode(true);
+      cl.classList.add('is-clone');
+      cl.setAttribute('aria-hidden', 'true');
+      $$('a, button', cl).forEach(a => (a.tabIndex = -1));
+      track.appendChild(cl);
+    });
   };
-  car.addEventListener('scroll', updateCar, { passive: true });
-  updateCar();
-  const step = dir => car.scrollBy({ left: dir * (cards[0].offsetWidth + 24), behavior: reduce ? 'auto' : 'smooth' });
-  $('[data-car-prev]').addEventListener('click', () => step(-1));
-  $('[data-car-next]').addEventListener('click', () => step(1));
-  car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-  if (fine) {
-    let down = false, startX = 0, startLeft = 0, moved = false;
-    car.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; startX = e.clientX; startLeft = car.scrollLeft; });
-    window.addEventListener('pointermove', e => {
-      if (!down) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 4 && !moved) { moved = true; car.classList.add('is-dragging'); }
-      if (moved) car.scrollLeft = startLeft - dx;
-    });
-    window.addEventListener('pointerup', () => {
-      if (!down) return; down = false;
-      if (moved) {
-        car.classList.remove('is-dragging');
-        const s = cards[0].offsetWidth + 24;
-        car.scrollTo({ left: Math.round(car.scrollLeft / s) * s, behavior: 'smooth' });
+  build();
+  let lastW = innerWidth;
+  window.addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; build(); } });
+
+  const AUTO = reduce ? 0 : 42;               // px per second
+  let x = 0, speed = AUTO, vel = 0, hovering = false, focused = false, paused = reduce, resumeAt = 0;
+  let anim = null;                             // arrow step animation
+  const mod = v => ((v % setW) + setW) % setW;
+  const render = () => {
+    const p = mod(x);
+    track.style.transform = `translate3d(${(pad - setW - p).toFixed(2)}px,0,0)`;
+    bar.style.transform = `translateX(${(p / setW * N * 100).toFixed(2)}%)`;
+    const i = Math.floor(p / step + .5) % N + 1;
+    counter.textContent = `${String(i).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+  };
+
+  // drag with momentum
+  let down = false, moved = false, startX = 0, startPos = 0, lastX = 0, lastT = 0;
+  car.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    down = true; moved = false; anim = null; vel = 0;
+    startX = lastX = e.clientX; startPos = x; lastT = performance.now();
+  });
+  window.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 6) { moved = true; car.classList.add('is-dragging'); }
+    if (!moved) return;
+    const now = performance.now(), dt = Math.max(1, now - lastT);
+    vel = -(e.clientX - lastX) / dt * 1000;
+    lastX = e.clientX; lastT = now;
+    x = startPos - dx;
+  }, { passive: true });
+  const endDrag = () => {
+    if (!down) return; down = false;
+    if (moved) { car.classList.remove('is-dragging'); resumeAt = performance.now() + 1500; }
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  car.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+  // arrows / keyboard: ease to the next card edge
+  const go = dir => {
+    vel = 0;
+    const to = (Math.round(x / step) + dir) * step;
+    anim = { from: x, to, t0: performance.now(), dur: reduce ? 1 : 650 };
+    resumeAt = performance.now() + 3000;
+  };
+  $('[data-car-prev]').addEventListener('click', () => go(-1));
+  $('[data-car-next]').addEventListener('click', () => go(1));
+  car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+
+  // pause conditions
+  car.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+  car.addEventListener('pointerleave', () => { hovering = false; });
+  car.addEventListener('focusin', () => { focused = true; });
+  car.addEventListener('focusout', e => { if (!car.contains(e.relatedTarget)) focused = false; });
+  const setPaused = v => {
+    paused = v;
+    pauseBtn.setAttribute('aria-pressed', String(v));
+    pauseBtn.setAttribute('aria-label', v ? 'Play services' : 'Pause services');
+    pauseBtn.classList.toggle('is-paused', v);
+  };
+  if (pauseBtn) { setPaused(paused); pauseBtn.addEventListener('click', () => setPaused(!paused)); }
+
+  let visible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(car);
+
+  let prev = performance.now();
+  const loop = now => {
+    const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    if (visible) {
+      if (anim) {
+        const t = Math.min(1, (now - anim.t0) / anim.dur);
+        x = anim.from + (anim.to - anim.from) * (1 - Math.pow(1 - t, 3));
+        if (t >= 1) anim = null;
+      } else if (!down) {
+        const target = (paused || hovering || focused || now < resumeAt) ? 0 : AUTO;
+        speed += (target - speed) * Math.min(1, dt * 3);   // ease in / out of pauses
+        vel *= Math.pow(.04, dt);                          // momentum decay
+        if (Math.abs(vel) < 2) vel = 0;
+        x += (speed + vel) * dt;
       }
-    });
-    car.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
-  }
+      render();
+    }
+    requestAnimationFrame(loop);
+  };
+  render();
+  requestAnimationFrame(loop);
 
   /* ---------- HSSE flip cards (tap / keyboard) ---------- */
   $$('.flip').forEach(card => card.addEventListener('click', () => {
@@ -391,7 +476,7 @@
   // Section reveals
   gsap.utils.toArray('[data-reveal]').forEach(el => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
   ScrollTrigger.batch('.tile', { start: 'top 90%', once: true, onEnter: els => gsap.from(els, { y: 60, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out' }) });
-  ScrollTrigger.batch('.svc', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { x: 80, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out' }) });
+  gsap.from(car, { opacity: 0, x: 80, duration: 1.1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: car, start: 'top 92%', once: true } });
   gsap.from('.sectors__visual', { clipPath: 'inset(12% 12% 12% 12% round 26px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.sectors__visual', start: 'top 80%' } });
   gsap.from('.flip', { y: 50, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.flips', start: 'top 88%' } });
   gsap.from('.enquiry', { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.enquiry', start: 'top 85%' } });
