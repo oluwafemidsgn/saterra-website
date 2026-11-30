@@ -241,24 +241,27 @@
   const title = $('[data-split]');
   const words = splitWords(title, true).map(w => w.firstChild);
   const streak = $$('.hero__streak path');
-  streak.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+  // non-scaling-stroke means dashes are in screen px, so scale the length to the rendered width
+  const streakScale = streak.length ? streak[0].ownerSVGElement.getBoundingClientRect().width / 1540 : 1;
+  streak.forEach(p => { const L = Math.ceil(p.getTotalLength() * Math.max(1, streakScale)) + 40; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
   const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
   intro
     .from(words, { yPercent: 110, duration: 1.1, stagger: .06 })
     .from('.hero__sub, .hero__actions', { y: 24, opacity: 0, duration: .9, stagger: .1 }, '-=.7')
-    .to(streak, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, '-=1')
-    .from('.hero .float', { opacity: 0, scale: .9, duration: 1.2, stagger: { each: .06, from: 'random' } }, '-=1.6');
+    .to(streak, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', onComplete: () => streak.forEach(p => { p.style.strokeDasharray = 'none'; }) }, '-=1')
+    .from('.hero__collage .float', { opacity: 0, scale: .9, duration: 1.2, stagger: { each: .08, from: 'random' } }, '-=1.6')
+    .from('.sector-card', { y: 48, opacity: 0, duration: 1, stagger: .1, clearProps: 'transform,opacity' }, '-=1.4');
 
   // Hero parallax on scroll (desktop) + mouse drift
   const mm = gsap.matchMedia();
   mm.add('(min-width: 961px)', () => {
-    $$('.hero .float').forEach(el => {
+    $$('.hero__collage .float').forEach(el => {
       const d = parseFloat(el.dataset.depth || .2);
       gsap.to(el, { y: -d * 520, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     });
     gsap.to('.hero__content', { y: 120, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     if (fine) {
-      const movers = $$('.hero .float').map(el => {
+      const movers = $$('.hero__collage .float').map(el => {
         const d = parseFloat(el.dataset.depth || .2);
         const inner = $('.float__in', el);
         return { d, x: gsap.quickTo(inner, 'x', { duration: .9, ease: 'power3' }), y: gsap.quickTo(inner, 'y', { duration: .9, ease: 'power3' }) };
